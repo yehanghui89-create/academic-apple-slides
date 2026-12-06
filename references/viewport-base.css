@@ -1,0 +1,80 @@
+/* === FIXED 1920x1080 VIEWPORT STAGE (NON-NEGOTIABLE — COPY VERBATIM) === */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; width: 100vw; height: 100vh;
+  overflow: hidden; background: #1D1D1F;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.deck-viewport {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; background: #1D1D1F;
+}
+.deck-stage {
+  position: relative; width: 1920px; height: 1080px;
+  /* CRITICAL: Prevent flexbox from shrinking stage before transform scale on 4:3 projectors */
+  flex-shrink: 0; min-width: 1920px; min-height: 1080px;
+  transform-origin: center center;
+  /* JS sets --stage-scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080) */
+  transform: scale(var(--stage-scale, 1));
+  overflow: hidden;
+  background: var(--bg-canvas, #F5F5F7);
+}
+.slide {
+  position: absolute; inset: 0; width: 1920px; height: 1080px;
+  padding: 64px 88px 58px 88px;
+  display: flex; flex-direction: column;
+  background: var(--bg-canvas, #F5F5F7);
+  color: var(--ink-primary, #1D1D1F);
+  /* NEVER use display: none/block on .slide containers */
+  visibility: hidden; opacity: 0; pointer-events: none;
+  transition: opacity 0.42s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), visibility 0.42s;
+  overflow: hidden;
+}
+.slide.active {
+  visibility: visible; opacity: 1; pointer-events: auto; z-index: 2;
+}
+.slide.instant,
+.slide.instant .step,
+.slide.instant .svg-flow,
+.slide.instant .eq-term,
+.slide.instant .focus-card {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* === VECTOR PDF PRINT RULES (Force ALL final states visible) === */
+@page { size: 1920px 1080px; margin: 0; }
+@media print {
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  html, body {
+    width: 1920px; height: auto; overflow: visible !important;
+    background: none !important;
+  }
+  .deck-viewport, .deck-stage {
+    position: static !important; transform: none !important;
+    width: 1920px !important; height: auto !important; overflow: visible !important;
+    display: block !important;
+  }
+  .slide {
+    position: relative !important; visibility: visible !important; opacity: 1 !important;
+    pointer-events: auto !important; page-break-after: always; break-after: page;
+    width: 1920px !important; height: 1080px !important;
+    overflow: hidden !important;
+  }
+  .slide:last-of-type { page-break-after: auto; break-after: auto; }
+  .step { opacity: 1 !important; transform: none !important; }
+  .svg-flow { stroke-dashoffset: 0 !important; }
+  .eq-stage .eq-term { opacity: 1 !important; transform: none !important; }
+  .focus-card { opacity: 1 !important; transform: none !important; }
+  .no-print, .hud-pill, .hud-progress, .notes-drawer, .modal-backdrop, .overview-overlay, .presenter-shell {
+    display: none !important;
+  }
+}

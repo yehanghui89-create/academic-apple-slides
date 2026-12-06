@@ -1,0 +1,10 @@
+{
+  "name": "academic-apple-slides-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "katex": "^0.16.21",
+    "playwright-core": "^1.52.0"
+  }
+}

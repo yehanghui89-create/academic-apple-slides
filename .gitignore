@@ -1,0 +1,10 @@
+# Dependencies & local caches
+scripts/node_modules/
+scripts/package-lock.json
+node_modules/
+
+# OS & temporary QA/build artifacts
+.DS_Store
+Thumbs.db
+work/
+*.log
